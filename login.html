@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+    <main class="container">
+        <div class="glass-card">
+            
+            <div class="brand-header">
+                <div class="logo-box">
+                    <span class="material-symbols-outlined">trending_up</span>
+                </div>
+            </div>
+
+            <form id="loginForm">
+                
+                <div id="formErrorSummary" class="error-summary"></div>
+                
+                <div class="form-group">
+                    <label for="loginMobile">Mobile Number</label>
+                    <div class="input-wrapper">
+                        <span class="material-symbols-outlined icon">smartphone</span>
+                        <input type="tel" id="loginMobile" name="loginMobile" placeholder="enter Your Mobile Number" maxlength="10" pattern="\d{10}" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPin">Security PIN (6 Digits)</label>
+                    <div class="input-wrapper">
+                        <span class="material-symbols-outlined icon">lock</span>
+                        <input type="password" id="loginPin" name="loginPin" class="font-mono" maxlength="6" pattern="\d{6}" placeholder="••••••" required>
+                        <span class="material-symbols-outlined icon-right" id="toggleLoginPin">visibility</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Login
+                    <span class="material-symbols-outlined">login</span>
+                </button>
+            </form>
+
+            <div class="login-link">
+                <p>Don't have an account? <a href="/signup.html">Sign Up</a></p>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="login.js"></script>
+</body>
+</html>

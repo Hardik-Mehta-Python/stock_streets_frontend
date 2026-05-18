@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up Form</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body>
+
+    <main class="container">
+        <div class="glass-card">
+
+            <div class="brand-header">
+                <div class="logo-box">
+                    <span class="material-symbols-outlined">trending_up</span>
+                </div>
+            </div>
+
+            <form id="signupForm">
+                <div id="formErrorSummary" class="error-summary"></div>
+
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <div class="input-wrapper">
+                        <span class="material-symbols-outlined icon">person</span>
+                        <input type="text" id="fullName" name="fullName" placeholder="Enter Your Full Name" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <span class="material-symbols-outlined icon">mail</span>
+                        <input type="email" id="email" name="email" placeholder="Enter Your Email" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="mobileNumber">Mobile Number</label>
+                        <div class="input-wrapper">
+                            <span class="material-symbols-outlined icon">smartphone</span>
+                            <input type="tel" id="mobileNumber" name="mobileNumber" placeholder="1234567890" maxlength="10" pattern="\d{10}" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="DOB">Date of Birth</label>
+                        <div class="input-wrapper">
+                            <span class="material-symbols-outlined icon">calendar_month</span>
+                            <input type="date" id="DOB" name="DOB" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <div class="input-wrapper">
+                            <span class="material-symbols-outlined icon">location_city</span>
+                            <input type="text" id="city" name="city" placeholder="Enter Your City" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="pinCode">PIN Code / Zip</label>
+                        <div class="input-wrapper">
+                            <span class="material-symbols-outlined icon">tag</span>
+                            <input type="text" id="pinCode" name="pinCode" placeholder="Enter Your Pincode" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="pin">Security PIN (6 Digits)</label>
+                    <div class="input-wrapper">
+                        <span class="material-symbols-outlined icon">lock</span>
+                        <input type="password" id="pin" name="pin" class="font-mono" maxlength="6" placeholder="••••••"
+                            required>
+                        <span class="material-symbols-outlined icon-right" id="togglePin">visibility</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Create Account
+                    <span class="material-symbols-outlined">arrow_forward</span>
+                </button>
+            </form>
+
+            <div class="login-link">
+                <p>Already have an account? <a href="/login.html">Login</a></p>
+            </div>
+
+        </div>
+    </main>
+    <script src="signup.js"></script>
+</body>
+
+</html>
