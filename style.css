@@ -1,54 +1,56 @@
 /* =========================================
-   PREMIUM STOCK STREETS UI
-   OUTSTANDING GLASSMORPHISM DESIGN
+   STOCK STREETS - CLEAN PREMIUM AUTH CSS
 ========================================= */
 
 
 /* =========================================
-   1. ROOT VARIABLES
+   ROOT VARIABLES
 ========================================= */
 
 :root {
 
-    /* Brand Colors */
     --primary: #00AEEF;
     --primary-dark: #007CF0;
     --primary-light: #67D4FF;
 
-    /* Background Colors */
-    --bg-main: #050816;
+    --bg-main: #020617;
     --bg-secondary: #0B1220;
+
     --card-bg: rgba(15, 23, 42, 0.72);
 
-    /* Text */
-    --white: #ffffff;
+    --white: #FFFFFF;
+
     --text-muted: #94A3B8;
 
-    /* Borders */
     --border: rgba(255,255,255,0.08);
 
-    /* Shadows */
-    --shadow-glow:
-        0 0 25px rgba(0,174,239,0.15);
+    --danger: #FF4D6D;
+
+    --success: #22C55E;
 
     --shadow-main:
-        0 20px 50px rgba(0,0,0,0.65);
+        0 20px 60px rgba(0,0,0,0.65);
+
+    --shadow-glow:
+        0 0 30px rgba(0,174,239,0.18);
 }
 
 
 /* =========================================
-   2. GLOBAL RESET
+   RESET
 ========================================= */
 
 * {
+
     margin: 0;
     padding: 0;
+
     box-sizing: border-box;
 }
 
 
 /* =========================================
-   3. BODY
+   BODY
 ========================================= */
 
 body {
@@ -58,6 +60,7 @@ body {
     min-height: 100vh;
 
     display: flex;
+
     justify-content: center;
     align-items: center;
 
@@ -65,14 +68,20 @@ body {
 
     position: relative;
 
-    background:
-        radial-gradient(circle at top left,
-            rgba(0,174,239,0.12),
-            transparent 35%),
+    color: var(--white);
 
-        radial-gradient(circle at bottom right,
-            rgba(0,124,240,0.10),
-            transparent 35%),
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(0,174,239,0.12),
+            transparent 35%
+        ),
+
+        radial-gradient(
+            circle at bottom right,
+            rgba(0,124,240,0.12),
+            transparent 35%
+        ),
 
         linear-gradient(
             135deg,
@@ -80,13 +89,11 @@ body {
             #050816,
             #0B1220
         );
-
-    color: var(--white);
 }
 
 
 /* =========================================
-   MOVING GRID BACKGROUND
+   GRID BACKGROUND
 ========================================= */
 
 body::before {
@@ -111,14 +118,15 @@ body::before {
 
     background-size: 40px 40px;
 
-    animation: moveGrid 14s linear infinite;
+    animation:
+        moveGrid 14s linear infinite;
 
     z-index: -3;
 }
 
 
 /* =========================================
-   CYAN MARKET LINE
+   MOVING CYAN LINE
 ========================================= */
 
 body::after {
@@ -127,8 +135,11 @@ body::after {
 
     position: fixed;
 
-    width: 400px;
+    width: 420px;
     height: 2px;
+
+    top: 18%;
+    left: -420px;
 
     background:
         linear-gradient(
@@ -138,19 +149,17 @@ body::after {
             transparent
         );
 
-    top: 20%;
-    left: -400px;
-
     opacity: 0.5;
 
-    animation: marketLine 6s linear infinite;
+    animation:
+        marketLine 6s linear infinite;
 
     z-index: -2;
 }
 
 
 /* =========================================
-   GRID ANIMATION
+   ANIMATIONS
 ========================================= */
 
 @keyframes moveGrid {
@@ -164,297 +173,12 @@ body::after {
     }
 }
 
-
-/* =========================================
-   MARKET LINE ANIMATION
-========================================= */
-
 @keyframes marketLine {
 
     to {
         left: 100%;
     }
 }
-
-
-/* =========================================
-   4. CONTAINER
-========================================= */
-
-.container {
-
-    width: 100%;
-
-    max-width: 540px;
-
-    padding: 20px;
-}
-
-
-/* =========================================
-   5. GLASS CARD
-========================================= */
-
-.glass-card {
-
-    position: relative;
-
-    background: var(--card-bg);
-
-    border: 1px solid rgba(255,255,255,0.08);
-
-    backdrop-filter: blur(22px);
-
-    border-radius: 28px;
-
-    padding: 42px 34px;
-
-    overflow: hidden;
-
-    box-shadow:
-        var(--shadow-main),
-        var(--shadow-glow);
-
-    animation:
-        cardEntry 1s ease,
-        floatingCard 6s ease-in-out infinite;
-}
-
-
-/* =========================================
-   TOP CYAN GLOW LINE
-========================================= */
-
-.glass-card::before {
-
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-    left: 0;
-
-    width: 100%;
-    height: 2px;
-
-    background:
-        linear-gradient(
-            90deg,
-            transparent,
-            var(--primary),
-            transparent
-        );
-}
-
-
-/* =========================================
-   MOVING WHITE SPARK
-   Premium Border Spark Animation
-========================================= */
-
-/* =========================================
-   FORM CARD
-========================================= */
-
-.glass-card {
-
-    position: relative;
-
-    overflow: hidden;
-
-    background: rgba(15, 23, 42, 0.72);
-
-    border: 1px solid rgba(255,255,255,0.08);
-
-    backdrop-filter: blur(20px);
-
-    border-radius: 28px;
-
-    padding: 42px 34px;
-
-    box-shadow:
-        0 20px 50px rgba(0,0,0,0.65),
-        0 0 25px rgba(0,174,239,0.12);
-}
-
-
-/* =========================================
-   MOVING WHITE SPARK LINE
-========================================= */
-
-.glass-card::before {
-
-    content: "";
-
-    position: absolute;
-
-    width: 120px;
-
-    height: 2px;
-
-    background:
-        linear-gradient(
-            90deg,
-            transparent,
-            rgba(255,255,255,1),
-            transparent
-        );
-
-    box-shadow:
-        0 0 12px rgba(255,255,255,0.9);
-
-    top: 0;
-    left: -120px;
-
-    animation:
-        borderSpark 4s linear infinite;
-
-    z-index: 5;
-}
-
-
-/* =========================================
-   BORDER SPARK ANIMATION
-========================================= */
-
-@keyframes borderSpark {
-
-    /* TOP BORDER */
-    0% {
-
-        top: 0;
-        left: -120px;
-
-        width: 120px;
-        height: 2px;
-    }
-
-    25% {
-
-        top: 0;
-        left: calc(100%);
-
-        width: 120px;
-        height: 2px;
-    }
-
-    /* RIGHT BORDER */
-    26% {
-
-        top: -120px;
-        left: calc(100% - 2px);
-
-        width: 2px;
-        height: 120px;
-    }
-
-    50% {
-
-        top: calc(100%);
-        left: calc(100% - 2px);
-
-        width: 2px;
-        height: 120px;
-    }
-
-    /* BOTTOM BORDER */
-    51% {
-
-        top: calc(100% - 2px);
-        left: calc(100%);
-
-        width: 120px;
-        height: 2px;
-    }
-
-    75% {
-
-        top: calc(100% - 2px);
-        left: -120px;
-
-        width: 120px;
-        height: 2px;
-    }
-
-    /* LEFT BORDER */
-    76% {
-
-        top: calc(100%);
-        left: 0;
-
-        width: 2px;
-        height: 120px;
-    }
-
-    100% {
-
-        top: -120px;
-        left: 0;
-
-        width: 2px;
-        height: 120px;
-    }
-}
-
-
-/* =========================================
-   SPARK MOVEMENT
-========================================= */
-
-@keyframes sparkMove {
-
-    0% {
-        top: -70px;
-        left: -70px;
-    }
-
-    25% {
-        top: -70px;
-        left: calc(100% - 70px);
-    }
-
-    50% {
-        top: calc(100% - 70px);
-        left: calc(100% - 70px);
-    }
-
-    75% {
-        top: calc(100% - 70px);
-        left: -70px;
-    }
-
-    100% {
-        top: -70px;
-        left: -70px;
-    }
-}
-
-
-/* =========================================
-   CARD ENTRY
-========================================= */
-
-@keyframes cardEntry {
-
-    from {
-        opacity: 0;
-        transform:
-            translateY(60px)
-            scale(0.94);
-    }
-
-    to {
-        opacity: 1;
-        transform:
-            translateY(0)
-            scale(1);
-    }
-}
-
-
-/* =========================================
-   FLOATING CARD
-========================================= */
 
 @keyframes floatingCard {
 
@@ -471,9 +195,90 @@ body::after {
     }
 }
 
+@keyframes cardEntry {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(50px)
+            scale(0.95);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+@keyframes buttonGradient {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
 
 /* =========================================
-   6. BRAND HEADER
+   CONTAINER
+========================================= */
+
+.container {
+
+    width: 100%;
+
+    max-width: 560px;
+
+    padding: 20px;
+}
+
+
+/* =========================================
+   GLASS CARD
+========================================= */
+
+.glass-card {
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 30px;
+
+    padding: 42px 34px;
+
+    background: var(--card-bg);
+
+    border:
+        1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(20px);
+
+    box-shadow:
+        var(--shadow-main),
+        var(--shadow-glow);
+
+    animation:
+        cardEntry 1s ease,
+        floatingCard 6s ease-in-out infinite;
+}
+
+
+/* =========================================
+   HEADER
 ========================================= */
 
 .brand-header {
@@ -482,52 +287,47 @@ body::after {
 
     justify-content: center;
 
-    margin-bottom: 36px;
+    margin-bottom: 34px;
 }
 
 
 /* =========================================
-   LOGO IMAGE
+   LOGO BOX
 ========================================= */
 
-.brand-header img {
+.logo-box {
 
-    width: 230px;
+    width: 84px;
+    height: 84px;
 
-    max-width: 100%;
+    border-radius: 24px;
 
-    object-fit: contain;
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--primary-dark)
+        );
 
-    filter:
-        drop-shadow(0 0 12px rgba(0,174,239,0.2));
+    display: flex;
 
-    animation:
-        logoFloat 4s ease-in-out infinite;
+    justify-content: center;
+    align-items: center;
+
+    box-shadow:
+        0 10px 30px rgba(0,174,239,0.35);
+}
+
+.logo-box span {
+
+    color: white;
+
+    font-size: 42px;
 }
 
 
 /* =========================================
-   LOGO FLOAT
-========================================= */
-
-@keyframes logoFloat {
-
-    0% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-6px);
-    }
-
-    100% {
-        transform: translateY(0);
-    }
-}
-
-
-/* =========================================
-   7. FORM
+   FORM
 ========================================= */
 
 form {
@@ -574,15 +374,15 @@ form {
 
     margin-bottom: 10px;
 
-    color: var(--text-muted);
+    color: var(--white);
 
     font-size: 12px;
 
     font-weight: 700;
 
-    text-transform: uppercase;
-
     letter-spacing: 0.08em;
+
+    text-transform: uppercase;
 }
 
 
@@ -614,11 +414,6 @@ form {
     font-size: 22px;
 }
 
-
-/* =========================================
-   RIGHT ICON
-========================================= */
-
 .input-wrapper .icon-right {
 
     position: absolute;
@@ -635,14 +430,9 @@ form {
     transition: 0.3s;
 }
 
-
 .input-wrapper .icon-right:hover {
 
     color: var(--primary);
-
-    transform:
-        translateY(-50%)
-        scale(1.1);
 }
 
 
@@ -654,11 +444,12 @@ input {
 
     width: 100%;
 
-    min-height: 54px;
+    min-height: 56px;
 
-    border-radius: 14px;
+    border-radius: 16px;
 
-    border: 1px solid rgba(255,255,255,0.06);
+    border:
+        1px solid rgba(255,255,255,0.08);
 
     background:
         rgba(255,255,255,0.03);
@@ -672,27 +463,13 @@ input {
 
     outline: none;
 
-    transition:
-        border-color 0.3s,
-        box-shadow 0.3s,
-        transform 0.3s,
-        background 0.3s;
+    transition: 0.3s;
 }
-
-
-/* =========================================
-   PLACEHOLDER
-========================================= */
 
 input::placeholder {
 
     color: #64748B;
 }
-
-
-/* =========================================
-   INPUT FOCUS
-========================================= */
 
 input:focus {
 
@@ -701,30 +478,14 @@ input:focus {
     background:
         rgba(255,255,255,0.05);
 
-    transform: translateY(-2px);
-
     box-shadow:
         0 0 0 4px rgba(0,174,239,0.08),
-        0 0 20px rgba(0,174,239,0.12);
+        0 0 24px rgba(0,174,239,0.12);
 }
 
 
 /* =========================================
-   OTP INPUT
-========================================= */
-
-#emailOtp {
-
-    text-align: center;
-
-    letter-spacing: 6px;
-
-    font-family: 'JetBrains Mono', monospace;
-}
-
-
-/* =========================================
-   VERIFY GROUP
+   EMAIL VERIFY GROUP
 ========================================= */
 
 .email-verify-group {
@@ -734,7 +495,6 @@ input:focus {
     gap: 12px;
 }
 
-
 .email-verify-group .input-wrapper {
 
     flex: 1;
@@ -742,20 +502,31 @@ input:focus {
 
 
 /* =========================================
-   8. ACTION BUTTONS
+   BUTTONS
+========================================= */
+
+.action-btn,
+.submit-btn {
+
+    border: none;
+
+    cursor: pointer;
+
+    color: white;
+
+    transition: 0.3s;
+}
+
+
+/* =========================================
+   VERIFY BUTTON
 ========================================= */
 
 .action-btn {
 
-    position: relative;
+    min-width: 150px;
 
-    overflow: hidden;
-
-    border: none;
-
-    border-radius: 12px;
-
-    min-height: 52px;
+    border-radius: 14px;
 
     padding: 0 18px;
 
@@ -766,92 +537,32 @@ input:focus {
             var(--primary-dark)
         );
 
-    color: white;
-
     font-size: 14px;
 
     font-weight: 700;
 
-    letter-spacing: 0.05em;
+    box-shadow:
+        0 10px 24px rgba(0,174,239,0.22);
+}
 
-    cursor: pointer;
+.action-btn:hover {
+
+    transform: translateY(-2px);
 
     box-shadow:
-        0 8px 24px rgba(0,174,239,0.25);
-
-    transition:
-        transform 0.3s,
-        box-shadow 0.3s;
+        0 14px 28px rgba(0,174,239,0.35);
 }
 
 
 /* =========================================
-   BUTTON SHINE
-========================================= */
-
-.action-btn::before {
-
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-    left: -120%;
-
-    width: 120%;
-    height: 100%;
-
-    background:
-        linear-gradient(
-            120deg,
-            transparent,
-            rgba(255,255,255,0.35),
-            transparent
-        );
-
-    transform: skewX(-20deg);
-
-    transition: 0.8s;
-}
-
-
-/* =========================================
-   ACTION BTN HOVER
-========================================= */
-
-.action-btn:hover:not(:disabled) {
-
-    transform:
-        translateY(-2px);
-
-    box-shadow:
-        0 12px 28px rgba(0,174,239,0.4);
-}
-
-
-.action-btn:hover::before {
-
-    left: 120%;
-}
-
-
-/* =========================================
-   MAIN SUBMIT BUTTON
+   MAIN BUTTON
 ========================================= */
 
 .submit-btn {
 
-    position: relative;
-
-    overflow: hidden;
-
-    border: none;
-
-    border-radius: 16px;
+    border-radius: 18px;
 
     min-height: 58px;
-
-    margin-top: 8px;
 
     background:
         linear-gradient(
@@ -863,7 +574,12 @@ input:focus {
 
     background-size: 200% 200%;
 
-    color: white;
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 10px;
 
     font-size: 15px;
 
@@ -873,143 +589,20 @@ input:focus {
 
     text-transform: uppercase;
 
-    cursor: pointer;
-
-    display: flex;
-
-    justify-content: center;
-
-    align-items: center;
-
-    gap: 10px;
+    animation:
+        buttonGradient 4s ease infinite;
 
     box-shadow:
-        0 12px 30px rgba(0,174,239,0.28);
-
-    transition:
-        transform 0.3s,
-        box-shadow 0.3s;
-
-    animation:
-        buttonGradient 4s ease infinite,
-        buttonFloat 3s ease-in-out infinite;
+        0 14px 34px rgba(0,174,239,0.28);
 }
-
-
-/* =========================================
-   BUTTON SHINE
-========================================= */
-
-.submit-btn::before {
-
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-    left: -120%;
-
-    width: 120%;
-    height: 100%;
-
-    background:
-        linear-gradient(
-            120deg,
-            transparent,
-            rgba(255,255,255,0.4),
-            transparent
-        );
-
-    transform: skewX(-20deg);
-
-    transition: 0.9s;
-}
-
-
-.submit-btn:hover::before {
-
-    left: 120%;
-}
-
-
-/* =========================================
-   SUBMIT BTN HOVER
-========================================= */
 
 .submit-btn:hover {
 
     transform:
-        translateY(-4px)
-        scale(1.02);
+        translateY(-3px);
 
     box-shadow:
-        0 16px 40px rgba(0,174,239,0.45);
-}
-
-
-/* =========================================
-   BUTTON ACTIVE
-========================================= */
-
-.submit-btn:active {
-
-    transform: scale(0.97);
-}
-
-
-/* =========================================
-   BUTTON ICON ANIMATION
-========================================= */
-
-.submit-btn .material-symbols-outlined {
-
-    transition: 0.3s;
-}
-
-
-.submit-btn:hover .material-symbols-outlined {
-
-    transform: translateX(4px);
-}
-
-
-/* =========================================
-   BUTTON GRADIENT
-========================================= */
-
-@keyframes buttonGradient {
-
-    0% {
-        background-position: 0% 50%;
-    }
-
-    50% {
-        background-position: 100% 50%;
-    }
-
-    100% {
-        background-position: 0% 50%;
-    }
-}
-
-
-/* =========================================
-   BUTTON FLOAT
-========================================= */
-
-@keyframes buttonFloat {
-
-    0% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-2px);
-    }
-
-    100% {
-        transform: translateY(0);
-    }
+        0 18px 40px rgba(0,174,239,0.4);
 }
 
 
@@ -1038,7 +631,6 @@ input:focus {
     line-height: 1.6;
 }
 
-
 .error-summary.show {
 
     display: block;
@@ -1046,7 +638,55 @@ input:focus {
 
 
 /* =========================================
-   LOGIN FOOTER
+   STATES
+========================================= */
+
+.input-error {
+
+    border-color:
+        var(--danger) !important;
+
+    box-shadow:
+        0 0 0 4px rgba(255,77,109,0.08);
+}
+
+.otp-success {
+
+    border-color:
+        var(--success) !important;
+
+    box-shadow:
+        0 0 0 4px rgba(34,197,94,0.12);
+}
+
+
+/* =========================================
+   FORGOT PIN
+========================================= */
+
+.forgot-pin-wrapper {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    margin-top: -8px;
+}
+
+.forgot-pin-link {
+
+    color: var(--primary);
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================
+   LOGIN LINK
 ========================================= */
 
 .login-link {
@@ -1056,14 +696,12 @@ input:focus {
     text-align: center;
 }
 
-
 .login-link p {
 
     color: var(--text-muted);
 
     font-size: 14px;
 }
-
 
 .login-link a {
 
@@ -1075,252 +713,34 @@ input:focus {
 }
 
 
-.login-link a:hover {
-
-    color: var(--primary-light);
-}
-
-
 /* =========================================
-   9. RESPONSIVE DESIGN
+   MONO FONT
 ========================================= */
 
-@media screen and (max-width: 600px) {
+.font-mono {
 
-    .glass-card {
-
-        padding: 34px 24px;
-    }
-
-    .form-row {
-
-        grid-template-columns: 1fr;
-    }
-
-    .brand-header img {
-
-        width: 190px;
-    }
-}
-
-
-@media screen and (max-width: 480px) {
-
-    .email-verify-group {
-
-        flex-direction: column;
-    }
-
-    .action-btn {
-
-        width: 100%;
-    }
-}
-
-
-@media screen and (max-width: 400px) {
-
-    .glass-card {
-
-        padding: 28px 18px;
-
-        border-radius: 22px;
-    }
-
-    input {
-
-        font-size: 14px;
-    }
-
-    .submit-btn {
-
-        font-size: 14px;
-    }
-}
-
-/* =========================================
-   PRODUCTION LEVEL RESPONSIVE CSS
-   ADD THIS AT THE BOTTOM OF YOUR CSS
-========================================= */
-
-
-/* =========================================
-   LARGE DESKTOPS
-   1400px and Above
-========================================= */
-
-@media screen and (min-width: 1400px) {
-
-    .container {
-
-        max-width: 620px;
-    }
-
-    .glass-card {
-
-        padding: 52px 44px;
-    }
-
-    .brand-header img {
-
-        width: 260px;
-    }
-
-    input {
-
-        min-height: 58px;
-
-        font-size: 16px;
-    }
-
-    .submit-btn {
-
-        min-height: 62px;
-
-        font-size: 16px;
-    }
+    font-family:
+        'JetBrains Mono',
+        monospace;
 }
 
 
 /* =========================================
-   LAPTOPS / SMALL DESKTOPS
-   1200px and Below
-========================================= */
-
-@media screen and (max-width: 1200px) {
-
-    .container {
-
-        max-width: 540px;
-    }
-}
-
-
-/* =========================================
-   TABLETS LANDSCAPE
-   992px and Below
-========================================= */
-
-@media screen and (max-width: 992px) {
-
-    .glass-card {
-
-        padding: 40px 30px;
-    }
-
-    .brand-header img {
-
-        width: 210px;
-    }
-}
-
-
-/* =========================================
-   TABLETS PORTRAIT
-   768px and Below
+   RESPONSIVE
 ========================================= */
 
 @media screen and (max-width: 768px) {
 
-    body {
-
-        padding: 20px 0;
-    }
-
-    .container {
-
-        padding: 18px;
-    }
-
     .glass-card {
 
         padding: 34px 24px;
-
-        border-radius: 24px;
     }
 
     .form-row {
 
         grid-template-columns: 1fr;
-
-        gap: 20px;
-    }
-
-    .brand-header {
-
-        margin-bottom: 28px;
-    }
-
-    .brand-header img {
-
-        width: 190px;
-    }
-
-    input {
-
-        min-height: 52px;
-
-        font-size: 15px;
-    }
-
-    .submit-btn {
-
-        min-height: 54px;
-
-        font-size: 15px;
     }
 }
-
-
-/* =========================================
-   LARGE MOBILE DEVICES
-   576px and Below
-========================================= */
-
-@media screen and (max-width: 576px) {
-
-    .container {
-
-        padding: 16px;
-    }
-
-    .glass-card {
-
-        padding: 30px 20px;
-
-        border-radius: 22px;
-    }
-
-    .brand-header img {
-
-        width: 170px;
-    }
-
-    .form-group label {
-
-        font-size: 11px;
-    }
-
-    .submit-btn {
-
-        min-height: 52px;
-
-        font-size: 14px;
-    }
-
-    .action-btn {
-
-        min-height: 48px;
-
-        font-size: 13px;
-    }
-}
-
-
-/* =========================================
-   MOBILE DEVICES
-   480px and Below
-========================================= */
 
 @media screen and (max-width: 480px) {
 
@@ -1340,247 +760,34 @@ input:focus {
 
         padding: 28px 18px;
 
-        border-radius: 20px;
+        border-radius: 24px;
     }
 
-    .brand-header {
-
-        margin-bottom: 24px;
-    }
-
-    .brand-header img {
-
-        width: 150px;
-    }
-
-    /* Stack Verify Input + Button */
     .email-verify-group {
 
         flex-direction: column;
-
-        gap: 12px;
-    }
-
-    .email-verify-group .input-wrapper {
-
-        width: 100%;
     }
 
     .action-btn {
 
         width: 100%;
-
-        min-height: 48px;
-    }
-
-    input {
-
-        min-height: 50px;
-
-        font-size: 15px;
-
-        padding:
-            0 44px 0 42px;
-    }
-
-    .input-wrapper .icon {
-
-        font-size: 20px;
-
-        left: 12px;
-    }
-
-    .input-wrapper .icon-right {
-
-        right: 12px;
-    }
-
-    .submit-btn {
 
         min-height: 52px;
-
-        font-size: 14px;
-    }
-
-    .login-link p {
-
-        font-size: 13px;
-    }
-}
-
-
-/* =========================================
-   SMALL MOBILE DEVICES
-   400px and Below
-========================================= */
-
-@media screen and (max-width: 400px) {
-
-    .container {
-
-        padding: 10px;
-    }
-
-    .glass-card {
-
-        padding: 24px 14px;
-
-        border-radius: 18px;
-    }
-
-    .brand-header img {
-
-        width: 135px;
-    }
-
-    .form-group label {
-
-        font-size: 10px;
     }
 
     input {
 
-        min-height: 48px;
-
-        font-size: 14px;
-
-        border-radius: 12px;
+        min-height: 52px;
     }
 
     .submit-btn {
 
-        min-height: 50px;
-
-        border-radius: 14px;
-
-        font-size: 13px;
-
-        letter-spacing: 0.05em;
-    }
-
-    .action-btn {
-
-        min-height: 46px;
-
-        font-size: 12px;
-    }
-
-    .error-summary {
-
-        font-size: 13px;
-
-        line-height: 1.5;
-    }
-}
-
-
-/* =========================================
-   EXTRA SMALL DEVICES
-   320px and Below
-========================================= */
-
-@media screen and (max-width: 320px) {
-
-    .glass-card {
-
-        padding: 20px 12px;
-    }
-
-    .brand-header img {
-
-        width: 120px;
-    }
-
-    input {
-
-        font-size: 13px;
-    }
-
-    .submit-btn {
-
-        font-size: 12px;
-    }
-}
-
-
-/* =========================================
-   LANDSCAPE MOBILE DEVICES
-========================================= */
-
-@media screen and (max-height: 700px) and (orientation: landscape) {
-
-    body {
-
-        padding: 20px 0;
-
-        align-items: flex-start;
-    }
-
-    .glass-card {
-
-        margin: 20px 0;
-    }
-}
-
-
-/* =========================================
-   IOS INPUT FIX
-   Prevents Auto Zoom on iPhone
-========================================= */
-
-@supports (-webkit-touch-callout: none) {
-
-    input,
-    select,
-    textarea {
-
-        font-size: 16px !important;
-    }
-}
-
-
-/* =========================================
-   TOUCH DEVICE OPTIMIZATION
-========================================= */
-
-@media (hover: none) {
-
-    .submit-btn:hover,
-    .action-btn:hover {
-
-        transform: none;
-    }
-
-    .submit-btn:active {
-
-        transform: scale(0.97);
-    }
-
-    .action-btn:active {
-
-        transform: scale(0.96);
-    }
-}
-
-
-/* =========================================
-   SAFE AREA SUPPORT FOR IPHONES
-========================================= */
-
-@supports (padding: max(0px)) {
-
-    body {
-
-        padding-left:
-            max(14px, env(safe-area-inset-left));
-
-        padding-right:
-            max(14px, env(safe-area-inset-right));
+        min-height: 54px;
     }
 }
 
 /* =========================================
-   FORGOT PIN WRAPPER
+   FORGOT PIN
 ========================================= */
 
 .forgot-pin-wrapper {
@@ -1601,13 +808,13 @@ input:focus {
 
     position: relative;
 
-    color: #00AEEF;
+    color: var(--primary);
+
+    text-decoration: none;
 
     font-size: 13px;
 
     font-weight: 600;
-
-    text-decoration: none;
 
     transition:
         color 0.3s ease,
@@ -1626,13 +833,13 @@ input:focus {
     position: absolute;
 
     left: 0;
-    bottom: -2px;
+    bottom: -3px;
 
     width: 0%;
 
     height: 1.5px;
 
-    background: #00AEEF;
+    background: var(--primary);
 
     transition: width 0.3s ease;
 }
@@ -1644,378 +851,12 @@ input:focus {
 
 .forgot-pin-link:hover {
 
-    color: #67D4FF;
+    color: var(--primary-light);
 
     transform: translateY(-1px);
 }
 
-
 .forgot-pin-link:hover::after {
 
     width: 100%;
-}
-
-
-/* =========================================
-   TABLET RESPONSIVE
-========================================= */
-
-@media screen and (max-width: 768px) {
-
-    .forgot-pin-wrapper {
-
-        margin-top: -4px;
-    }
-
-    .forgot-pin-link {
-
-        font-size: 12px;
-    }
-}
-
-
-/* =========================================
-   MOBILE RESPONSIVE
-========================================= */
-
-@media screen and (max-width: 480px) {
-
-    .forgot-pin-wrapper {
-
-        justify-content: flex-end;
-
-        margin-top: 0;
-    }
-
-    .forgot-pin-link {
-
-        font-size: 12px;
-    }
-}
-
-
-/* =========================================
-   SMALL MOBILE DEVICES
-========================================= */
-
-@media screen and (max-width: 400px) {
-
-    .forgot-pin-link {
-
-        font-size: 11px;
-    }
-}
-
-/* =========================================
-   FORGOT PIN PAGE STYLES
-========================================= */
-
-
-/* =========================================
-   PAGE TITLE WRAPPER
-========================================= */
-
-.forgot-title-wrapper {
-
-    text-align: center;
-
-    margin-bottom: 32px;
-}
-
-
-/* =========================================
-   MAIN TITLE
-========================================= */
-
-.forgot-title {
-
-    font-size: 30px;
-
-    font-weight: 700;
-
-    color: #FFFFFF;
-
-    margin-bottom: 10px;
-
-    letter-spacing: -0.03em;
-
-    line-height: 1.2;
-}
-
-
-/* =========================================
-   SUBTITLE
-========================================= */
-
-.forgot-subtitle {
-
-    font-size: 14px;
-
-    color: #94A3B8;
-
-    line-height: 1.7;
-
-    max-width: 320px;
-
-    margin: 0 auto;
-}
-
-
-/* =========================================
-   FORM LAYOUT
-========================================= */
-
-#forgotPinForm {
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 22px;
-}
-
-
-/* =========================================
-   OTP + NEW PIN SECTION
-========================================= */
-
-#otpSection,
-#newPinSection {
-
-    animation:
-        fadeSlideUp 0.45s ease;
-}
-
-
-/* =========================================
-   FADE SLIDE ANIMATION
-========================================= */
-
-@keyframes fadeSlideUp {
-
-    from {
-
-        opacity: 0;
-
-        transform:
-            translateY(18px);
-    }
-
-    to {
-
-        opacity: 1;
-
-        transform:
-            translateY(0);
-    }
-}
-
-
-/* =========================================
-   OTP VERIFIED INPUT
-========================================= */
-
-.otp-success {
-
-    border-color: #22C55E !important;
-
-    box-shadow:
-        0 0 0 4px rgba(34,197,94,0.12),
-        0 0 20px rgba(34,197,94,0.12) !important;
-}
-
-
-/* =========================================
-   MAIN ACTION BUTTON
-========================================= */
-
-#mainActionBtn {
-
-    width: 100%;
-
-    margin-top: 6px;
-}
-
-
-/* =========================================
-   BUTTON LOADING STATE
-========================================= */
-
-#mainActionBtn.loading {
-
-    opacity: 0.75;
-
-    pointer-events: none;
-}
-
-
-/* =========================================
-   BUTTON SUCCESS STATE
-========================================= */
-
-#mainActionBtn.success {
-
-    background:
-        linear-gradient(
-            135deg,
-            #22C55E,
-            #16A34A
-        );
-
-    box-shadow:
-        0 12px 30px rgba(34,197,94,0.25);
-}
-
-
-/* =========================================
-   INPUT TRANSITION
-========================================= */
-
-#forgotPinForm input {
-
-    transition:
-        border-color 0.3s ease,
-        box-shadow 0.3s ease,
-        transform 0.3s ease,
-        background 0.3s ease;
-}
-
-
-/* =========================================
-   INPUT READONLY STATE
-========================================= */
-
-#forgotPinForm input:read-only {
-
-    opacity: 0.75;
-
-    cursor: not-allowed;
-}
-
-
-/* =========================================
-   ERROR BOX ENHANCEMENT
-========================================= */
-
-#forgotPinForm .error-summary {
-
-    margin-bottom: -6px;
-}
-
-
-/* =========================================
-   SUCCESS MESSAGE
-========================================= */
-
-.success-message {
-
-    margin-top: 12px;
-
-    text-align: center;
-
-    color: #22C55E;
-
-    font-size: 13px;
-
-    font-weight: 600;
-
-    letter-spacing: 0.02em;
-}
-
-
-/* =========================================
-   ICON HOVER EFFECT
-========================================= */
-
-#toggleNewPin {
-
-    transition:
-        color 0.3s ease,
-        transform 0.3s ease;
-}
-
-
-#toggleNewPin:hover {
-
-    color: #00AEEF;
-
-    transform:
-        translateY(-50%)
-        scale(1.08);
-}
-
-
-/* =========================================
-   RESPONSIVE - TABLETS
-========================================= */
-
-@media screen and (max-width: 768px) {
-
-    .forgot-title {
-
-        font-size: 26px;
-    }
-
-    .forgot-subtitle {
-
-        font-size: 13px;
-    }
-}
-
-
-/* =========================================
-   RESPONSIVE - MOBILE
-========================================= */
-
-@media screen and (max-width: 480px) {
-
-    .forgot-title-wrapper {
-
-        margin-bottom: 26px;
-    }
-
-    .forgot-title {
-
-        font-size: 24px;
-    }
-
-    .forgot-subtitle {
-
-        font-size: 13px;
-
-        line-height: 1.6;
-    }
-
-    #forgotPinForm {
-
-        gap: 20px;
-    }
-
-    #mainActionBtn {
-
-        margin-top: 4px;
-    }
-}
-
-
-/* =========================================
-   RESPONSIVE - SMALL MOBILE
-========================================= */
-
-@media screen and (max-width: 400px) {
-
-    .forgot-title {
-
-        font-size: 22px;
-    }
-
-    .forgot-subtitle {
-
-        font-size: 12px;
-    }
-
-    #forgotPinForm {
-
-        gap: 18px;
-    }
 }

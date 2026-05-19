@@ -14,7 +14,8 @@ const pinInput = document.getElementById('pin');
 const togglePin = document.getElementById('togglePin');
 
 // Error Box
-const formErrorSummary = document.getElementById('formErrorSummary');
+const formErrorSummary =
+    document.getElementById('formErrorSummary');
 
 
 // =========================================
@@ -45,6 +46,31 @@ const otpStatusText =
 // =========================================
 
 let isEmailVerified = false;
+
+
+// =========================================
+// COMMON ERROR FUNCTION
+// =========================================
+
+function showError(message) {
+
+    if (formErrorSummary) {
+
+        formErrorSummary.innerHTML = message;
+
+        formErrorSummary.classList.add('show');
+    }
+}
+
+function clearError() {
+
+    if (formErrorSummary) {
+
+        formErrorSummary.innerHTML = "";
+
+        formErrorSummary.classList.remove('show');
+    }
+}
 
 
 // =========================================
@@ -163,6 +189,8 @@ if (emailInput && btnVerifyEmail) {
         'click',
         async function () {
 
+            clearError();
+
             try {
 
                 // Loading State
@@ -176,7 +204,7 @@ if (emailInput && btnVerifyEmail) {
                 // SEND OTP API CALL
                 // =========================================
                 const response = await fetch(
-                    "https://apidata-production-9300.up.railway.app/send-otp",
+                    "http://147.93.97.191:7000/send-otp",
                     {
                         method: "POST",
 
@@ -219,7 +247,7 @@ if (emailInput && btnVerifyEmail) {
 
                 } else {
 
-                    alert(
+                    showError(
                         result.message
                         ||
                         "Failed to send OTP"
@@ -236,7 +264,7 @@ if (emailInput && btnVerifyEmail) {
 
                 console.log(error);
 
-                alert(
+                showError(
                     "Server Error While Sending OTP"
                 );
 
@@ -260,12 +288,14 @@ if (btnVerifyOtp && emailOtpInput) {
         'click',
         async function () {
 
+            clearError();
+
             // =========================================
             // OTP LENGTH VALIDATION
             // =========================================
             if (emailOtpInput.value.length !== 6) {
 
-                alert(
+                showError(
                     "Please enter valid 6 digit OTP"
                 );
 
@@ -285,7 +315,7 @@ if (btnVerifyOtp && emailOtpInput) {
                 // VERIFY OTP API CALL
                 // =========================================
                 const response = await fetch(
-                    "https://apidata-production-9300.up.railway.app/verify-otp",
+                    "http://147.93.97.191:7000/verify-otp",
                     {
                         method: "POST",
 
@@ -334,10 +364,12 @@ if (btnVerifyOtp && emailOtpInput) {
 
                 } else {
 
-                    alert(
+                    showError(
+                        result.detail
+                        ||
                         result.message
                         ||
-                        "Invalid OTP"
+                        "Failed to send OTP"
                     );
 
                     btnVerifyOtp.disabled =
@@ -351,7 +383,7 @@ if (btnVerifyOtp && emailOtpInput) {
 
                 console.log(error);
 
-                alert(
+                showError(
                     "Server Error While Verifying OTP"
                 );
 
@@ -378,22 +410,15 @@ if (signupForm) {
             // Prevent Page Reload
             e.preventDefault();
 
+            clearError();
+
             // Error Array
             let errorMessages = [];
 
 
             // =========================================
-            // RESET OLD ERRORS
+            // RESET OLD INPUT ERRORS
             // =========================================
-            if (formErrorSummary) {
-
-                formErrorSummary.classList.remove(
-                    'show'
-                );
-
-                formErrorSummary.innerHTML = "";
-            }
-
             document
                 .querySelectorAll('input')
                 .forEach(el => {
@@ -469,11 +494,8 @@ if (signupForm) {
             // =========================================
             if (errorMessages.length > 0) {
 
-                formErrorSummary.innerHTML =
-                    errorMessages.join('<br>');
-
-                formErrorSummary.classList.add(
-                    'show'
+                showError(
+                    errorMessages.join('<br>')
                 );
 
                 return;
@@ -528,7 +550,7 @@ if (signupForm) {
                 // SIGNUP API CALL
                 // =========================================
                 const response = await fetch(
-                    "https://apidata-production-9300.up.railway.app/signup",
+                    "http://147.93.97.191:7000/signup",
                     {
                         method: "POST",
 
@@ -563,16 +585,12 @@ if (signupForm) {
 
                 } else {
 
-                    // Backend Error
-                    formErrorSummary.innerHTML =
+                    showError(
                         result.detail
                         ||
                         result.message
                         ||
-                        "Signup Failed";
-
-                    formErrorSummary.classList.add(
-                        'show'
+                        "Signup Failed"
                     );
                 }
 
@@ -580,11 +598,8 @@ if (signupForm) {
 
                 console.log(error);
 
-                formErrorSummary.innerHTML =
-                    "Server Error. Please try again.";
-
-                formErrorSummary.classList.add(
-                    'show'
+                showError(
+                    "Server Error. Please try again."
                 );
             }
         }

@@ -2,9 +2,6 @@
 // SELECT ELEMENTS
 // =========================================
 
-const forgotPinForm =
-    document.getElementById('forgotPinForm');
-
 const emailInput =
     document.getElementById('email');
 
@@ -31,7 +28,7 @@ const mainActionBtn =
 
 
 // =========================================
-// FLOW STATES
+// FLOW STATE
 // =========================================
 
 let currentStep = "sendOtp";
@@ -88,7 +85,7 @@ toggleNewPin.addEventListener(
 
 
 // =========================================
-// SHOW ERROR
+// ERROR FUNCTIONS
 // =========================================
 
 function showError(message) {
@@ -101,18 +98,22 @@ function showError(message) {
     );
 }
 
-
-// =========================================
-// RESET ERROR
-// =========================================
-
 function resetError() {
+
+    formErrorSummary.innerHTML = "";
 
     formErrorSummary.classList.remove(
         'show'
     );
 
-    formErrorSummary.innerHTML = "";
+    document
+        .querySelectorAll('input')
+        .forEach(el => {
+
+            el.classList.remove(
+                'input-error'
+            );
+        });
 }
 
 
@@ -122,7 +123,7 @@ function resetError() {
 
 mainActionBtn.addEventListener(
     'click',
-    function () {
+    async function () {
 
         resetError();
 
@@ -142,6 +143,10 @@ mainActionBtn.addEventListener(
                 )
             ) {
 
+                emailInput.classList.add(
+                    'input-error'
+                );
+
                 showError(
                     "Please enter valid email."
                 );
@@ -149,53 +154,124 @@ mainActionBtn.addEventListener(
                 return;
             }
 
+            try {
 
-            // Loading State
-            mainActionBtn.classList.add(
-                'loading'
-            );
-
-            mainActionBtn.innerHTML = `
-
-                Sending OTP...
-
-            `;
-
-
-            // Fake Delay
-            setTimeout(() => {
-
-                // Show OTP Section
-                otpSection.style.display =
-                    "block";
-
-                // Lock Email
-                emailInput.readOnly =
+                // Loading State
+                mainActionBtn.disabled =
                     true;
 
-                emailInput.style.opacity =
-                    "0.7";
+                mainActionBtn.innerHTML =
+                    "Sending OTP...";
 
-                // Update Button
-                mainActionBtn.classList.remove(
-                    'loading'
+
+                // =========================================
+                // SEND OTP API
+                // =========================================
+
+                const response = await fetch(
+                    "http://147.93.97.191:7000/forgot-pin-send-otp",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body: JSON.stringify({
+
+                            email:
+                                emailInput.value
+                        })
+                    }
                 );
+
+                const result =
+                    await response.json();
+
+                console.log(result);
+
+
+                // =========================================
+                // SUCCESS
+                // =========================================
+
+                if (response.ok) {
+
+                    // Show OTP Section
+                    otpSection.style.display =
+                        "block";
+
+                    // Lock Email
+                    emailInput.readOnly =
+                        true;
+
+                    emailInput.style.opacity =
+                        "0.7";
+
+                    // Update Flow
+                    currentStep =
+                        "verifyOtp";
+
+                    // Update Button
+                    mainActionBtn.disabled =
+                        false;
+
+                    mainActionBtn.innerHTML = `
+
+                        Verify OTP
+
+                        <span class="material-symbols-outlined">
+                            verified
+                        </span>
+
+                    `;
+
+                } else {
+
+                    showError(
+                        result.detail
+                        ||
+                        result.message
+                        ||
+                        "Failed to send OTP"
+                    );
+
+                    mainActionBtn.disabled =
+                        false;
+
+                    mainActionBtn.innerHTML = `
+
+                        Send OTP
+
+                        <span class="material-symbols-outlined">
+                            arrow_forward
+                        </span>
+
+                    `;
+                }
+
+            } catch (error) {
+
+                console.log(error);
+
+                showError(
+                    "Server Error While Sending OTP"
+                );
+
+                mainActionBtn.disabled =
+                    false;
 
                 mainActionBtn.innerHTML = `
 
-                    Verify OTP
+                    Send OTP
 
                     <span class="material-symbols-outlined">
-                        verified
+                        arrow_forward
                     </span>
 
                 `;
-
-                // Update State
-                currentStep =
-                    "verifyOtp";
-
-            }, 1200);
+            }
         }
 
 
@@ -207,49 +283,270 @@ mainActionBtn.addEventListener(
             currentStep === "verifyOtp"
         ) {
 
+            // OTP VALIDATION
             if (
                 otpInput.value.length !== 6
             ) {
 
+                otpInput.classList.add(
+                    'input-error'
+                );
+
                 showError(
-                    "Please enter valid 6 digit OTP."
+                    "OTP must be exactly 6 digits."
                 );
 
                 return;
             }
 
+            try {
 
-            // Loading
-            mainActionBtn.classList.add(
-                'loading'
-            );
-
-            mainActionBtn.innerHTML = `
-
-                Verifying OTP...
-
-            `;
-
-
-            // Fake Delay
-            setTimeout(() => {
-
-                // Lock OTP
-                otpInput.readOnly =
+                // Loading State
+                mainActionBtn.disabled =
                     true;
 
-                otpInput.classList.add(
-                    'otp-success'
+                mainActionBtn.innerHTML =
+                    "Verifying OTP...";
+
+
+                // =========================================
+                // VERIFY OTP API
+                // =========================================
+
+                const response = await fetch(
+                    "http://147.93.97.191:7000/verify-otp",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body: JSON.stringify({
+
+                            email:
+                                emailInput.value,
+
+                            otp:
+                                otpInput.value
+                        })
+                    }
                 );
 
-                // Show New PIN Section
-                newPinSection.style.display =
-                    "block";
+                const result =
+                    await response.json();
 
-                // Update Button
-                mainActionBtn.classList.remove(
-                    'loading'
+                console.log(result);
+
+
+                // =========================================
+                // SUCCESS
+                // =========================================
+
+                if (response.ok) {
+
+                    // Lock OTP
+                    otpInput.readOnly =
+                        true;
+
+                    otpInput.classList.add(
+                        'otp-success'
+                    );
+
+                    // Show PIN Section
+                    newPinSection.style.display =
+                        "block";
+
+                    // Update Flow
+                    currentStep =
+                        "setPin";
+
+                    // Update Button
+                    mainActionBtn.disabled =
+                        false;
+
+                    mainActionBtn.innerHTML = `
+
+                        Set New PIN
+
+                        <span class="material-symbols-outlined">
+                            lock_reset
+                        </span>
+
+                    `;
+
+                } else {
+
+                    showError(
+                        result.detail
+                        ||
+                        result.message
+                        ||
+                        "Invalid OTP"
+                    );
+
+                    mainActionBtn.disabled =
+                        false;
+
+                    mainActionBtn.innerHTML = `
+
+                        Verify OTP
+
+                        <span class="material-symbols-outlined">
+                            verified
+                        </span>
+
+                    `;
+                }
+
+            } catch (error) {
+
+                console.log(error);
+
+                showError(
+                    "Server Error While Verifying OTP"
                 );
+
+                mainActionBtn.disabled =
+                    false;
+
+                mainActionBtn.innerHTML = `
+
+                    Verify OTP
+
+                    <span class="material-symbols-outlined">
+                        verified
+                    </span>
+
+                `;
+            }
+        }
+
+
+        // =========================================
+        // STEP 3 → RESET PIN
+        // =========================================
+
+        else if (
+            currentStep === "setPin"
+        ) {
+
+            // PIN VALIDATION
+            if (
+                newPinInput.value.length !== 6
+            ) {
+
+                newPinInput.classList.add(
+                    'input-error'
+                );
+
+                showError(
+                    "PIN must be exactly 6 digits."
+                );
+
+                return;
+            }
+
+            try {
+
+                // Loading State
+                mainActionBtn.disabled =
+                    true;
+
+                mainActionBtn.innerHTML =
+                    "Updating PIN...";
+
+
+                // =========================================
+                // RESET PIN API
+                // =========================================
+
+                const response = await fetch(
+                    "http://147.93.97.191:7000/reset-pin",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body: JSON.stringify({
+
+                            email:
+                                emailInput.value,
+
+                            pin:
+                                newPinInput.value
+                        })
+                    }
+                );
+
+                const result =
+                    await response.json();
+
+                console.log(result);
+
+
+                // =========================================
+                // SUCCESS
+                // =========================================
+
+                if (response.ok) {
+
+                    mainActionBtn.innerHTML = `
+
+                        PIN Updated Successfully
+
+                        <span class="material-symbols-outlined">
+                            check_circle
+                        </span>
+
+                    `;
+
+                    // Redirect
+                    setTimeout(() => {
+
+                        window.location.href =
+                            "/login.html";
+
+                    }, 1500);
+
+                } else {
+
+                    showError(
+                        result.detail
+                        ||
+                        result.message
+                        ||
+                        "Failed to update PIN"
+                    );
+
+                    mainActionBtn.disabled =
+                        false;
+
+                    mainActionBtn.innerHTML = `
+
+                        Set New PIN
+
+                        <span class="material-symbols-outlined">
+                            lock_reset
+                        </span>
+
+                    `;
+                }
+
+            } catch (error) {
+
+                console.log(error);
+
+                showError(
+                    "Server Error While Updating PIN"
+                );
+
+                mainActionBtn.disabled =
+                    false;
 
                 mainActionBtn.innerHTML = `
 
@@ -260,79 +557,7 @@ mainActionBtn.addEventListener(
                     </span>
 
                 `;
-
-                // Update State
-                currentStep =
-                    "setPin";
-
-            }, 1200);
-        }
-
-
-        // =========================================
-        // STEP 3 → SET NEW PIN
-        // =========================================
-
-        else if (
-            currentStep === "setPin"
-        ) {
-
-            if (
-                newPinInput.value.length !== 6
-            ) {
-
-                showError(
-                    "PIN must be exactly 6 digits."
-                );
-
-                return;
             }
-
-
-            // Loading
-            mainActionBtn.classList.add(
-                'loading'
-            );
-
-            mainActionBtn.innerHTML = `
-
-                Updating PIN...
-
-            `;
-
-
-            // Fake Delay
-            setTimeout(() => {
-
-                // Success State
-                mainActionBtn.classList.remove(
-                    'loading'
-                );
-
-                mainActionBtn.classList.add(
-                    'success'
-                );
-
-                mainActionBtn.innerHTML = `
-
-                    PIN Updated Successfully
-
-                    <span class="material-symbols-outlined">
-                        check_circle
-                    </span>
-
-                `;
-
-
-                // Redirect
-                setTimeout(() => {
-
-                    window.location.href =
-                        "/login.html";
-
-                }, 1800);
-
-            }, 1500);
         }
     }
 );
