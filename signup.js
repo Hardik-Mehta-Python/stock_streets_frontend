@@ -1,58 +1,96 @@
 // =========================================
-// Select Elements
+// 1. SELECT DOM ELEMENTS
 // =========================================
 
+// Main Form
 const signupForm = document.getElementById('signupForm');
 
+// Inputs
 const mobileInput = document.getElementById('mobileNumber');
-
 const pinCodeInput = document.getElementById('pinCode');
-
 const pinInput = document.getElementById('pin');
 
+// PIN Toggle
 const togglePin = document.getElementById('togglePin');
 
+// Error Box
 const formErrorSummary = document.getElementById('formErrorSummary');
 
 
 // =========================================
-// 1. PIN Visibility Toggle
+// EMAIL VERIFICATION ELEMENTS
+// =========================================
+
+const emailInput =
+    document.getElementById('email');
+
+const btnVerifyEmail =
+    document.getElementById('btnVerifyEmail');
+
+const otpSection =
+    document.getElementById('otpSection');
+
+const emailOtpInput =
+    document.getElementById('emailOtp');
+
+const btnVerifyOtp =
+    document.getElementById('btnVerifyOtp');
+
+const otpStatusText =
+    document.getElementById('otpStatusText');
+
+
+// =========================================
+// GLOBAL STATE
+// =========================================
+
+let isEmailVerified = false;
+
+
+// =========================================
+// 2. PIN VISIBILITY TOGGLE
 // =========================================
 
 if (togglePin && pinInput) {
 
     togglePin.addEventListener('click', function () {
 
+        // Check Current Type
         const isPassword =
             pinInput.getAttribute('type') === 'password';
 
+        // Toggle Input Type
         pinInput.setAttribute(
             'type',
             isPassword ? 'text' : 'password'
         );
 
+        // Toggle Icon
         this.textContent =
             isPassword
                 ? 'visibility_off'
                 : 'visibility';
-
     });
-
 }
 
 
 // =========================================
-// 2. Allow Only Numbers
+// 3. ALLOW ONLY NUMBERS
 // =========================================
 
 function allowOnlyDigits(e) {
 
     e.target.value =
         e.target.value.replace(/\D/g, '');
-
 }
 
+
+// =========================================
+// APPLY NUMBER VALIDATION
+// =========================================
+
 if (mobileInput) {
+
     mobileInput.addEventListener(
         'input',
         allowOnlyDigits
@@ -60,6 +98,7 @@ if (mobileInput) {
 }
 
 if (pinCodeInput) {
+
     pinCodeInput.addEventListener(
         'input',
         allowOnlyDigits
@@ -67,7 +106,16 @@ if (pinCodeInput) {
 }
 
 if (pinInput) {
+
     pinInput.addEventListener(
+        'input',
+        allowOnlyDigits
+    );
+}
+
+if (emailOtpInput) {
+
+    emailOtpInput.addEventListener(
         'input',
         allowOnlyDigits
     );
@@ -75,164 +123,77 @@ if (pinInput) {
 
 
 // =========================================
-// 3. Form Submit
+// 4. EMAIL VERIFICATION LOGIC
 // =========================================
 
-if (signupForm) {
+if (emailInput && btnVerifyEmail) {
 
-    signupForm.addEventListener(
-        'submit',
+    // =========================================
+    // ENABLE VERIFY BUTTON WHEN EMAIL VALID
+    // =========================================
+    emailInput.addEventListener(
+        'input',
+        function () {
 
-        async function (e) {
+            const emailRegex =
+                /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-            // STOP NORMAL FORM SUBMIT
-            e.preventDefault();
+            // Reset Verification
+            isEmailVerified = false;
 
-            let errorMessages = [];
+            // Enable Verify Button
+            if (
+                emailRegex.test(this.value)
+            ) {
 
-            // =========================================
-            // RESET ERRORS
-            // =========================================
+                btnVerifyEmail.disabled = false;
 
-            if (formErrorSummary) {
+            } else {
 
-                formErrorSummary.classList.remove('show');
-
-                formErrorSummary.innerHTML = "";
-
+                btnVerifyEmail.disabled = true;
             }
-
-            document
-                .querySelectorAll('input')
-                .forEach(el => {
-                    el.classList.remove('input-error');
-                });
+        }
+    );
 
 
-            // =========================================
-            // VALIDATIONS
-            // =========================================
-
-            // MOBILE NUMBER
-
-            if (mobileInput.value.length !== 10) {
-
-                errorMessages.push(
-                    "• Mobile number must be exactly 10 digits."
-                );
-
-                mobileInput.classList.add('input-error');
-
-            }
-
-            // PIN CODE
-
-            if (pinCodeInput.value.length !== 6) {
-
-                errorMessages.push(
-                    "• PIN code must be exactly 6 digits."
-                );
-
-                pinCodeInput.classList.add('input-error');
-
-            }
-
-            // SECURITY PIN
-
-            if (pinInput.value.length !== 6) {
-
-                errorMessages.push(
-                    "• Security PIN must be exactly 6 digits."
-                );
-
-                pinInput.classList.add('input-error');
-
-            }
-
-
-            // =========================================
-            // SHOW VALIDATION ERRORS
-            // =========================================
-
-            if (errorMessages.length > 0) {
-
-                formErrorSummary.innerHTML =
-                    errorMessages.join('<br>');
-
-                formErrorSummary.classList.add('show');
-
-                return;
-
-            }
-
-
-            // =========================================
-            // CREATE FORM DATA
-            // =========================================
-
-            const formData = {
-
-                fullName: document
-                    .getElementById('fullName')
-                    .value,
-
-                mobileNumber: document
-                    .getElementById('mobileNumber')
-                    .value,
-
-                DOB: document
-                    .getElementById('DOB')
-                    .value,
-
-                pinCode: document
-                    .getElementById('pinCode')
-                    .value,
-
-                city: document
-                    .getElementById('city')
-                    .value,
-
-                email: document
-                    .getElementById('email')
-                    .value,
-
-                pin: document
-                    .getElementById('pin')
-                    .value
-
-            };
-
+    // =========================================
+    // SEND OTP BUTTON
+    // =========================================
+    btnVerifyEmail.addEventListener(
+        'click',
+        async function () {
 
             try {
 
-                // =========================================
-                // API CALL
-                // =========================================
+                // Loading State
+                btnVerifyEmail.innerText =
+                    "Sending...";
 
+                btnVerifyEmail.disabled = true;
+
+
+                // =========================================
+                // SEND OTP API CALL
+                // =========================================
                 const response = await fetch(
-
-                    "https://apidata-production-9300.up.railway.app/signup",
-
+                    "https://apidata-production-9300.up.railway.app/send-otp",
                     {
-
                         method: "POST",
 
                         headers: {
-                            "Content-Type": "application/json"
+                            "Content-Type":
+                                "application/json"
                         },
 
-                        body: JSON.stringify(formData)
+                        body: JSON.stringify({
 
+                            email: emailInput.value
+                        })
                     }
-
                 );
 
-
-                // =========================================
-                // RESPONSE
-                // =========================================
-
-                const result = await response.json();
+                const result =
+                    await response.json();
 
                 console.log(result);
 
@@ -240,56 +201,392 @@ if (signupForm) {
                 // =========================================
                 // SUCCESS
                 // =========================================
-
                 if (response.ok) {
 
-                    
+                    // Hide Verify Button
+                    btnVerifyEmail.style.display =
+                        "none";
 
-                    signupForm.reset();
+                    // Lock Email Input
+                    emailInput.readOnly = true;
 
-                    // NAVIGATE TO LOGIN
-                    window.location.href = "/login.html";
+                    emailInput.style.opacity =
+                        "0.7";
 
+                    // Show OTP Section
+                    otpSection.style.display =
+                        "block";
+
+                } else {
+
+                    alert(
+                        result.message
+                        ||
+                        "Failed to send OTP"
+                    );
+
+                    btnVerifyEmail.disabled =
+                        false;
+
+                    btnVerifyEmail.innerText =
+                        "Verify Email";
                 }
 
-                // =========================================
-                // BACKEND ERROR
-                // =========================================
+            } catch (error) {
 
-                else {
+                console.log(error);
 
+                alert(
+                    "Server Error While Sending OTP"
+                );
+
+                btnVerifyEmail.disabled = false;
+
+                btnVerifyEmail.innerText =
+                    "Verify Email";
+            }
+        }
+    );
+}
+
+
+// =========================================
+// 5. VERIFY OTP LOGIC
+// =========================================
+
+if (btnVerifyOtp && emailOtpInput) {
+
+    btnVerifyOtp.addEventListener(
+        'click',
+        async function () {
+
+            // =========================================
+            // OTP LENGTH VALIDATION
+            // =========================================
+            if (emailOtpInput.value.length !== 6) {
+
+                alert(
+                    "Please enter valid 6 digit OTP"
+                );
+
+                return;
+            }
+
+            try {
+
+                // Loading State
+                btnVerifyOtp.innerText =
+                    "Verifying...";
+
+                btnVerifyOtp.disabled = true;
+
+
+                // =========================================
+                // VERIFY OTP API CALL
+                // =========================================
+                const response = await fetch(
+                    "https://apidata-production-9300.up.railway.app/verify-otp",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body: JSON.stringify({
+
+                            email: emailInput.value,
+
+                            otp: emailOtpInput.value
+                        })
+                    }
+                );
+
+                const result =
+                    await response.json();
+
+                console.log(result);
+
+
+                // =========================================
+                // SUCCESS
+                // =========================================
+                if (response.ok) {
+
+                    // Mark Email Verified
+                    isEmailVerified = true;
+
+                    // Hide Verify OTP Button
+                    btnVerifyOtp.style.display =
+                        "none";
+
+                    // Lock OTP Input
+                    emailOtpInput.readOnly = true;
+
+                    // Green Success Border
+                    emailOtpInput.style.border =
+                        "1px solid #22C55E";
+
+                    // Show Success Text
+                    otpStatusText.style.display =
+                        "block";
+
+                } else {
+
+                    alert(
+                        result.message
+                        ||
+                        "Invalid OTP"
+                    );
+
+                    btnVerifyOtp.disabled =
+                        false;
+
+                    btnVerifyOtp.innerText =
+                        "Verify";
+                }
+
+            } catch (error) {
+
+                console.log(error);
+
+                alert(
+                    "Server Error While Verifying OTP"
+                );
+
+                btnVerifyOtp.disabled = false;
+
+                btnVerifyOtp.innerText =
+                    "Verify";
+            }
+        }
+    );
+}
+
+
+// =========================================
+// 6. FORM SUBMIT
+// =========================================
+
+if (signupForm) {
+
+    signupForm.addEventListener(
+        'submit',
+        async function (e) {
+
+            // Prevent Page Reload
+            e.preventDefault();
+
+            // Error Array
+            let errorMessages = [];
+
+
+            // =========================================
+            // RESET OLD ERRORS
+            // =========================================
+            if (formErrorSummary) {
+
+                formErrorSummary.classList.remove(
+                    'show'
+                );
+
+                formErrorSummary.innerHTML = "";
+            }
+
+            document
+                .querySelectorAll('input')
+                .forEach(el => {
+
+                    el.classList.remove(
+                        'input-error'
+                    );
+                });
+
+
+            // =========================================
+            // EMAIL NOT VERIFIED ERROR
+            // =========================================
+            if (!isEmailVerified) {
+
+                errorMessages.push(
+                    "• Please verify your email first."
+                );
+
+                emailInput.classList.add(
+                    'input-error'
+                );
+            }
+
+
+            // =========================================
+            // MOBILE VALIDATION
+            // =========================================
+            if (mobileInput.value.length !== 10) {
+
+                errorMessages.push(
+                    "• Mobile number must be exactly 10 digits."
+                );
+
+                mobileInput.classList.add(
+                    'input-error'
+                );
+            }
+
+
+            // =========================================
+            // PIN CODE VALIDATION
+            // =========================================
+            if (pinCodeInput.value.length !== 6) {
+
+                errorMessages.push(
+                    "• PIN code must be exactly 6 digits."
+                );
+
+                pinCodeInput.classList.add(
+                    'input-error'
+                );
+            }
+
+
+            // =========================================
+            // SECURITY PIN VALIDATION
+            // =========================================
+            if (pinInput.value.length !== 6) {
+
+                errorMessages.push(
+                    "• Security PIN must be exactly 6 digits."
+                );
+
+                pinInput.classList.add(
+                    'input-error'
+                );
+            }
+
+
+            // =========================================
+            // SHOW ERRORS
+            // =========================================
+            if (errorMessages.length > 0) {
+
+                formErrorSummary.innerHTML =
+                    errorMessages.join('<br>');
+
+                formErrorSummary.classList.add(
+                    'show'
+                );
+
+                return;
+            }
+
+
+            // =========================================
+            // CREATE FORM DATA
+            // =========================================
+            const formData = {
+
+                fullName:
+                    document.getElementById(
+                        'fullName'
+                    ).value,
+
+                mobileNumber:
+                    document.getElementById(
+                        'mobileNumber'
+                    ).value,
+
+                DOB:
+                    document.getElementById(
+                        'DOB'
+                    ).value,
+
+                pinCode:
+                    document.getElementById(
+                        'pinCode'
+                    ).value,
+
+                city:
+                    document.getElementById(
+                        'city'
+                    ).value,
+
+                email:
+                    document.getElementById(
+                        'email'
+                    ).value,
+
+                pin:
+                    document.getElementById(
+                        'pin'
+                    ).value
+            };
+
+
+            try {
+
+                // =========================================
+                // SIGNUP API CALL
+                // =========================================
+                const response = await fetch(
+                    "https://apidata-production-9300.up.railway.app/signup",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body: JSON.stringify(
+                            formData
+                        )
+                    }
+                );
+
+                const result =
+                    await response.json();
+
+                console.log(result);
+
+
+                // =========================================
+                // SUCCESS
+                // =========================================
+                if (response.ok) {
+
+                    // Reset Form
+                    signupForm.reset();
+
+                    // Redirect
+                    window.location.href =
+                        "/login.html";
+
+                } else {
+
+                    // Backend Error
                     formErrorSummary.innerHTML =
-
                         result.detail
                         ||
                         result.message
                         ||
                         "Signup Failed";
 
-                    formErrorSummary.classList.add('show');
-
+                    formErrorSummary.classList.add(
+                        'show'
+                    );
                 }
 
-            }
-
-
-            // =========================================
-            // NETWORK ERROR
-            // =========================================
-
-            catch (error) {
+            } catch (error) {
 
                 console.log(error);
 
                 formErrorSummary.innerHTML =
                     "Server Error. Please try again.";
 
-                formErrorSummary.classList.add('show');
-
+                formErrorSummary.classList.add(
+                    'show'
+                );
             }
-
         }
-
     );
-
 }

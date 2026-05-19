@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Forgot PIN</title>
+
+    <!-- MAIN CSS -->
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <!-- GOOGLE FONTS -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"
+        rel="stylesheet"
+    />
+
+    <!-- MATERIAL ICONS -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet"
+    />
+
+</head>
+
+<body>
+
+    <main class="container">
+
+        <div class="glass-card">
+
+            <!-- =========================================
+                 BRAND HEADER
+            ========================================== -->
+
+            <div class="brand-header">
+
+                <div class="logo-box">
+
+                    <span class="material-symbols-outlined">
+                        lock_reset
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 PAGE TITLE
+            ========================================== -->
+
+            <div class="forgot-title-wrapper">
+
+                <h1 class="forgot-title">
+                    Reset Security PIN
+                </h1>
+
+                <p class="forgot-subtitle">
+
+                    Verify your email and create a new PIN
+
+                </p>
+
+            </div>
+
+
+            <!-- =========================================
+                 FORM
+            ========================================== -->
+
+            <form id="forgotPinForm">
+
+
+                <!-- ERROR BOX -->
+                <div
+                    id="formErrorSummary"
+                    class="error-summary"
+                ></div>
+
+
+                <!-- =========================================
+                     EMAIL FIELD
+                ========================================== -->
+
+                <div class="form-group">
+
+                    <label for="email">
+
+                        Email Address
+
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="material-symbols-outlined icon">
+                            mail
+                        </span>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================================
+                     OTP SECTION
+                ========================================== -->
+
+                <div
+                    id="otpSection"
+                    style="display:none;"
+                >
+
+                    <div class="form-group">
+
+                        <label for="otpInput">
+
+                            Enter OTP
+
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <span class="material-symbols-outlined icon">
+                                verified
+                            </span>
+
+                            <input
+                                type="text"
+                                id="otpInput"
+                                maxlength="6"
+                                placeholder="Enter 6 digit OTP"
+                                class="font-mono"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================================
+                     NEW PIN SECTION
+                ========================================== -->
+
+                <div
+                    id="newPinSection"
+                    style="display:none;"
+                >
+
+                    <div class="form-group">
+
+                        <label for="newPin">
+
+                            Set New Security PIN
+
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <span class="material-symbols-outlined icon">
+                                lock
+                            </span>
+
+                            <input
+                                type="password"
+                                id="newPin"
+                                maxlength="6"
+                                placeholder="Enter New PIN"
+                                class="font-mono"
+                            >
+
+                            <span
+                                class="material-symbols-outlined icon-right"
+                                id="toggleNewPin"
+                            >
+                                visibility
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================================
+                     SINGLE DYNAMIC BUTTON
+                ========================================== -->
+
+                <button
+                    type="button"
+                    id="mainActionBtn"
+                    class="submit-btn"
+                >
+
+                    Send OTP
+
+                    <span class="material-symbols-outlined">
+
+                        arrow_forward
+
+                    </span>
+
+                </button>
+
+            </form>
+
+
+            <!-- =========================================
+                 LOGIN LINK
+            ========================================== -->
+
+            <div class="login-link">
+
+                <p>
+
+                    Back to
+
+                    <a href="/login.html">
+
+                        Login
+
+                    </a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- JS -->
+    <script src="forgotpin.js"></script>
+
+</body>
+</html>
